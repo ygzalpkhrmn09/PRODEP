@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRODEP Envanter Optimizasyonu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Teslimat süresi değişkenliği ve otomatik emniyet stoğu dinamiklerinin operasyonel performansa etkisi: ERP + POS entegrasyonlu adaptif MRP analizi ve canlı simülasyon.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="PRODEP ana sayfa">
+      <span class="brand-logo"><img src="assets/logo.png" alt="PRODEP — AI-Powered Inventory Optimization" width="539" height="131"></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Bölümler">
+      <a href="#sorun">Sorun</a>
+      <a href="#mimari">Mimari</a>
+      <a href="#formul">Formül</a>
+      <a href="#simulasyon">Simülasyon</a>
+      <a href="#bulgular">Bulgular</a>
+      <a href="#vaka">Sahadan</a>
+      <a href="#yol">Yol haritası</a>
+      <a href="#galeri">Galeri</a>
+    </nav>
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Açık / koyu temayı değiştir" title="Tema">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="chip blue">TÜBİTAK proje çalışması · ERP + POS + XGBoost</span>
+        <h1 id="h-hero" style="margin-top:18px">Tahmin etmeyi bırakın.<span>Yönetmeye başlayın.</span></h1>
+        <p class="lead">Sabit emniyet stoğu, tedarikçi gecikmesi arttığında çöküyor. Adaptif MRP, teslimat süresi değişkenliğini formüle katıp tamponu kendisi ayarlıyor. Aşağıdaki simülasyonla ikisini aynı 60 günde yan yana çalıştırabilirsiniz.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#simulasyon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Simülasyonu çalıştır
+          </a>
+          <a class="btn ghost" href="#video">Videoyu izle</a>
+          <a class="btn ghost" href="#bulgular">Bulguları gör</a>
+        </div>
+      </div>
+      <figure class="fig hero-visual">
+        <button class="fig-btn" type="button" data-lb data-cap="POS terminalleri, bulut API, ERP ve XGBoost talep tahmini modülünün veri akışı">
+          <img src="assets/foto5.webp" alt="POS terminallerinden bulut API üzerinden ERP'ye, oradan XGBoost talep tahminine ve depoya uzanan veri akışı çizimi" width="1400" height="933">
+        </button>
+        <div class="hero-badge"><b>14 dinamik girdi</b>satış, hava durumu, tatil yakınlığı, raf ömrü ve daha fazlası</div>
+      </figure>
+    </div>
+
+    <div class="kpi-strip" role="list" aria-label="Geleneksel sistem ile yapay zekâ destekli sistem karşılaştırması">
+      <div class="kpi" role="listitem">
+        <span class="kpi-label">Talep tahmin hatası (MAPE)</span>
+        <span class="kpi-move"><span class="kpi-from">%28,6</span><span class="kpi-to num">%6,5</span></span>
+        <span class="kpi-delta">%77,3 hassasiyet kazancı</span>
+      </div>
+      <div class="kpi" role="listitem">
+        <span class="kpi-label">Yıllık stok devir hızı</span>
+        <span class="kpi-move"><span class="kpi-from">12,4x</span><span class="kpi-to num">26,8x</span></span>
+        <span class="kpi-delta">+%116,1 hız artışı</span>
+      </div>
+      <div class="kpi" role="listitem">
+        <span class="kpi-label">Stok tükenme sıklığı</span>
+        <span class="kpi-move"><span class="kpi-from">14,5</span><span class="kpi-to num">2,8</span></span>
+        <span class="kpi-delta">olay/ay · %80,7 azalma</span>
+      </div>
+      <div class="kpi" role="listitem">
+        <span class="kpi-label">Aylık stok bozulma / israf</span>
+        <span class="kpi-move"><span class="kpi-from">%18,4</span><span class="kpi-to num">%4,2</span></span>
+        <span class="kpi-delta">%77,2 israf azalması</span>
+      </div>
+    </div>
+    <p class="sim-note" style="margin-top:12px">Kaynak: 15.000 SKU üzerinde üç aylık karşılaştırmalı vaka çalışması (Tannous, 2026).</p>
+  </div>
+</section>
+
+<!-- ================= VİDEO ================= -->
+<section id="video" class="video-sec" aria-labelledby="h-video">
+  <div class="wrap">
+    <div class="video-grid">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="kicker">Tanıtım videosu</span>
+        <h2 id="h-video">Boş raflardan akıllı depoya</h2>
+        <p>Geleneksel stok yönetiminin kırılganlığını ve yapay zekâ destekli adaptif MRP'nin farkını 30 saniyede izleyin.</p>
+      </div>
+      <figure class="fig video-fig">
+        <video controls playsinline preload="metadata" poster="assets/tanitim-kapak.jpg" aria-label="PRODEP tanıtım videosu">
+          <source src="assets/tanitim.mp4" type="video/mp4">
+          Tarayıcınız video oynatmayı desteklemiyor.
+        </video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SORUN ================= -->
+<section id="sorun" aria-labelledby="h-sorun">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Geleneksel envanter yönetimi</span>
+      <h2 id="h-sorun">Sabit kurallar, dalgalı suda boğulur</h2>
+      <p>Manuel sayım, statik yeniden sipariş noktası ve sezgisel tahmin; hava durumu, hafta içi mevsimselliği, tatiller ve fiyat hareketleri gibi doğrusal olmayan etkileri modelleyemez.</p>
+    </div>
+
+    <div class="grid g4">
+      <div class="card stat-card"><div class="stat-big">%43</div><p>Küçük işletmeler envanterini manuel yöntemlerle takip ediyor ya da hiç takip etmiyor.</p></div>
+      <div class="card stat-card"><div class="stat-big">%40+</div><p>Orta ölçekli toptancılar ikmal planlamasında hâlâ statik tablolara bağımlı.</p></div>
+      <div class="card stat-card risk"><div class="stat-big">%54</div><p>Toptan ticaret işletmesi, hatalı talep tahmini yüzünden kayda değer finansal kayıp bildiriyor.</p></div>
+      <div class="card stat-card"><div class="stat-big">%23</div><p>KOBİ'lerin yalnızca bu kadarı envanter ve tahminlemede yapay zekâya yatırım yapmış.</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px;align-items:start">
+      <div class="panel">
+        <div class="panel-head"><div><h3>Envanter bozunumunun bedeli</h3><p class="panel-sub">Stok tükenmesi ve aşırı stoklama birlikte kârlılığı eritiyor.</p></div></div>
+        <div class="table-scroll" style="border:0">
+          <table>
+            <tbody>
+              <tr><td>Stok tükenmesi kaybı</td><td class="n"><b>£1,39 Trilyon</b>/yıl</td></tr>
+              <tr><td>Aşırı stoklama maliyeti</td><td class="n"><b>£287,57 Milyar</b>/yıl</td></tr>
+              <tr><td>Toplam küresel bozunum (IHL Group)</td><td class="n"><b>1,7 Trilyon $</b>/yıl</td></tr>
+              <tr><td>Stok elde tutma maliyeti</td><td class="n"><b>%20–30</b> stok değeri/yıl</td></tr>
+              <tr><td>İşletme başı atıl stok</td><td class="n"><b>142.000 $</b></td></tr>
+              <tr><td>Stok tükenmesi sonrası geri dönmeyen müşteri</td><td class="n"><b>%91</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Üst grup ile alt grup arasındaki fark</h3><p class="panel-sub">Toptancılar, performansa göre.</p></div>
+          <span class="legend"><span><i class="dot ada"></i>En iyi grup</span><span><i class="dot man"></i>Zayıf grup</span></span></div>
+        <div class="compare">
+          <div class="compare-row"><span class="lab">Stok yetersizliğinden gelir kaybı</span>
+            <div class="bar-pair"><div class="bar ada" style="width:19%">%2,1</div><div class="bar man" style="width:100%">%11,0</div></div></div>
+          <div class="compare-row"><span class="lab">Ortalama tedarik süresi</span>
+            <div class="bar-pair"><div class="bar ada" style="width:30%">18,7 gün</div><div class="bar man" style="width:100%">63,1 gün</div></div></div>
+        </div>
+        <p class="sim-note" style="margin-top:16px">Dinamik stok ve ikmal yönetimi bir operasyon iyileştirmesi olmanın ötesinde, doğrudan bilanço ve nakit akışı konusu.</p>
+      </div>
+    </div>
+
+    <div class="split-fig">
+      <figure class="fig">
+        <button class="fig-btn" type="button" data-lb data-cap="Statik tampon, kurşun süresi dalgalanmasında tükenir; uyarlanabilir tampon gerektiğinde genişler (kavramsal görsel)">
+          <img src="assets/foto2.webp" alt="Statik güvenlik stoğunun tükendiği ve acil sevkiyat gerektirdiği depo ile uyarlanabilir güvenlik stoğunun korunduğu depo karşılaştırması" loading="lazy" width="1400" height="933">
+        </button>
+        <figcaption>Tedarik süresi dalgalanması arttığında statik tampon erir, adaptif tampon genişler. Kavramsal görsel.</figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="fig-btn" type="button" data-lb data-cap="Kamçı etkisi: perakendedeki küçük talep dalgası zincirin yukarısında büyür (kavramsal görsel)">
+          <img src="assets/foto3.webp" alt="Perakendeden dağıtım merkezine, bölgesel depoya ve üretime doğru büyüyen talep dalgalanması" loading="lazy" width="1400" height="933">
+        </button>
+        <figcaption>Kamçı etkisi: perakendedeki küçük bir talep dalgası zincirin yukarısında büyüyerek aşırı stok ve stok açığı yaratır. Kavramsal görsel.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MİMARİ ================= -->
+<section id="mimari" class="alt" aria-labelledby="h-mimari">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">ERP modüler mimarisi ve gerçek zamanlı POS akışı</span>
+      <h2 id="h-mimari">Kasadan depoya kapalı döngü</h2>
+      <p>POS satış verisi bulut API ile ERP'ye, oradan XGBoost talep tahmin motoruna akar. Sonuç, SKU bazında güncellenen emniyet stoğu ve doğrudan tedarikçiye giden satın alma uyarılarıdır.</p>
+    </div>
+
+    <div class="flow" aria-label="Veri akışı adımları">
+      <div class="flow-step"><b>POS</b><span>Saatlik ürün satışları, NarPOS gibi bulut tabanlı yazarkasa ve POS</span></div>
+      <div class="flow-step"><b>Bulut API</b><span>REST API ile gecikmesiz aktarım, veri gecikmesi (data lag) ortadan kalkar</span></div>
+      <div class="flow-step"><b>ERP</b><span>Ana veri, satın alma, stok kontrol, izleme ve düzeltme modülleri</span></div>
+      <div class="flow-step"><b>XGBoost</b><span>14 öznitelikten günlük ve SKU bazında talep tahmini</span></div>
+      <div class="flow-step"><b>Otomatik karar</b><span>Dinamik emniyet stoğu ve tedarikçiye iletilen sipariş uyarısı</span></div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:24px;margin-bottom:14px">ERP'de dört modül birbirini doğrular</h3>
+        <div class="mod-grid">
+          <div class="mod"><div class="mod-ic">1</div><h3>Master Data</h3><p>Tedarikçi veritabanı, vendor rating puanları, planlanan teslimat süresi <i>μ<sub>L</sub></i> ve malzeme kategorileri.</p></div>
+          <div class="mod"><div class="mod-ic">2</div><h3>Procurement</h3><p>Satın alma siparişleri, mal kabul (GR), zamanında teslimat oranı, sipariş karşılama ve kalite ret oranı.</p></div>
+          <div class="mod"><div class="mod-ic">3</div><h3>Inventory Control</h3><p>Dinamik emniyet stoğu, yeniden sipariş noktası (ROP) ve günlük giriş-çıkış hareketleri.</p></div>
+          <div class="mod"><div class="mod-ic">4</div><h3>Monitoring &amp; Adjustment</h3><p>Dijital kayıt ile fiziksel sayımı karşılaştırır, denetim izi ve anomali tespiti ile veri bütünlüğünü korur.</p></div>
+        </div>
+      </div>
+      <div>
+        <figure class="fig">
+          <button class="fig-btn" type="button" data-lb data-cap="Kamçı etkisini azaltmak için talep tahmini, esnek stok politikaları ve uçtan uca görünürlük">
+            <img src="assets/foto4.webp" alt="Akıllı stok yönetimi için dört adımlı stratejik yol haritası" loading="lazy" width="1400" height="788">
+          </button>
+          <figcaption>Akıllı stok yönetimi için stratejik yol haritası. Ayrıntıları aşağıda, “Yol haritası” bölümünde.</figcaption>
+        </figure>
+        <h3 style="font-size:20px;margin:24px 0 4px">Modelin beslendiği girdilerden bazıları</h3>
+        <ul class="feat-list">
+          <li class="chip">Tarihsel saatlik satışlar</li>
+          <li class="chip">Günlük sıcaklık tahmini</li>
+          <li class="chip">Yağış tahmini</li>
+          <li class="chip">Haftanın günü etkisi</li>
+          <li class="chip">Resmi ve dini tatil yakınlığı</li>
+          <li class="chip">Raf ömrü bozulma oranı</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMÜL ================= -->
+<section id="formul" aria-labelledby="h-formul">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Matematiksel emniyet stoğu formülasyonu</span>
+      <h2 id="h-formul">Gecikmenin varyansı formüle girince tampon uyum sağlar</h2>
+      <p>Statik model teslimat süresini sabit bir ortalama sayar. Adaptif model teslimat süresinin varyansını (<i>σ<sub>L</sub></i>²) da hesaba katar ve gecikme şoklarında tamponu proaktif olarak yükseltir.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="formula-card">
+        <h3><span class="chip amber">Geleneksel</span> Sabit yüzde</h3>
+        <div class="formula" role="math" aria-label="SS manuel eşittir 0,15 çarpı mü D çarpı mü L"><i>SS</i><sub>manuel</sub> = 0,15 × <i>μ<sub>D</sub></i> × <i>μ<sub>L</sub></i></div>
+        <ul>
+          <li><i>μ<sub>D</sub></i>: ortalama günlük talep, <i>μ<sub>L</sub></i>: ortalama planlanan teslimat süresi.</li>
+          <li>Teslimat süresince beklenen talebin %15'i tampon olur.</li>
+          <li>Raporun simülasyonunda sonuç her koşulda <b>235 birim</b>.</li>
+        </ul>
+      </div>
+      <div class="formula-card" style="border-color:var(--blue)">
+        <h3><span class="chip blue">Adaptif MRP</span> Belirsizliğe göre</h3>
+        <div class="formula" role="math" aria-label="SS eşittir Z çarpı karekök içinde mü L çarpı sigma D kare artı mü D kare çarpı sigma L kare"><i>SS</i> = <i>Z</i> × <span class="sqrt"><i>μ<sub>L</sub></i>·<i>σ<sub>D</sub></i><sup>2</sup> + <i>μ<sub>D</sub></i><sup>2</sup>·<i>σ<sub>L</sub></i><sup>2</sup></span></div>
+        <ul>
+          <li><i>Z</i> = 1,645: %95 hedef hizmet seviyesi.</li>
+          <li><i>σ<sub>D</sub></i>: talebin, <i>σ<sub>L</sub></i>: teslimat süresinin standart sapması.</li>
+          <li><i>σ<sub>L</sub></i>² terimi, tedarikçi gecikmelerine karşı koruyan kritik sürücü.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ss-scale">
+      <h3>Üç senaryoda otomatik emniyet stoğu</h3>
+      <p>Raporun senaryo analizi. Kesikli çizgi, sabit politikanın 235 birimlik tamponunu gösterir.</p>
+      <div class="ss-row"><span>Düşük değişkenlik<br><small class="sim-note">gecikme ≤ %5</small></span><div class="ss-track"><div class="ss-fill" style="width:5.26%;min-width:74px">50</div><div class="ss-ref" style="left:24.7%"></div></div></div>
+      <div class="ss-row"><span>Orta değişkenlik<br><small class="sim-note">gecikme %10–20</small></span><div class="ss-track"><div class="ss-fill" style="width:42.1%">400</div><div class="ss-ref" style="left:24.7%"></div></div></div>
+      <div class="ss-row"><span>Yüksek değişkenlik<br><small class="sim-note">gecikme &gt; %25</small></span><div class="ss-track"><div class="ss-fill" style="width:100%">950</div><div class="ss-ref" style="left:24.7%"></div></div></div>
+      <div class="ss-ref-lab"><span class="dot man"></span> Sabit politika: 235 birim. Düşük riskte gereksiz stok tutmaz, yüksek riskte yetmez.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SİMÜLASYON ================= -->
+<section id="simulasyon" class="alt" aria-labelledby="h-sim">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Canlı laboratuvar</span>
+      <h2 id="h-sim">Aynı talep, aynı tedarikçi, iki politika</h2>
+      <p>Her iki sistem de aynı günlük talep serisiyle ve aynı sırayla çekilen teslimat süreleriyle çalışır. Fark yalnızca emniyet stoğu politikasından gelir. Senaryo seçin, kaydırıcıları oynatın, 60 günü izleyin.</p>
+    </div>
+
+    <div class="sim">
+      <!-- Kontroller -->
+      <div class="panel">
+        <div class="sim-controls">
+          <div>
+            <div class="panel-head" style="margin-bottom:12px"><div><h3>1. Tedarik gecikme senaryosu</h3><p class="panel-sub">Hazır ayarlardan biri, aşağıdaki değerleri doldurur.</p></div></div>
+            <div class="scen" role="group" aria-label="Senaryo seçimi">
+              <button type="button" data-s="low" aria-pressed="false"><b><i class="dot" style="background:var(--green)"></i>Düşük risk</b><small>Gecikme ≤ %5<br>σ<sub>L</sub> = 0,1 gün</small></button>
+              <button type="button" data-s="med" aria-pressed="false"><b><i class="dot man"></i>Orta risk</b><small>Gecikme %10–20<br>σ<sub>L</sub> = 0,8 gün</small></button>
+              <button type="button" data-s="high" aria-pressed="true"><b><i class="dot red"></i>Yüksek risk</b><small>Gecikme &gt; %25<br>σ<sub>L</sub> = 1,8 gün</small></button>
+            </div>
+            <div class="sim-actions">
+              <button class="btn primary" type="button" id="btnPlay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Günleri oynat</span></button>
+              <button class="btn ghost" type="button" id="btnReroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Yeni rastgele 60 gün</button>
+            </div>
+          </div>
+          <div>
+            <div class="panel-head" style="margin-bottom:12px"><div><h3>2. Parametreler</h3><p class="panel-sub">Ortalama günlük talep sabit: 313 birim.</p></div></div>
+            <div class="sliders">
+              <div class="slider"><label for="sigL"><span>Teslimat süresi sapması σ<sub>L</sub></span> <output id="oSigL" for="sigL">1,8 gün</output></label><input id="sigL" type="range" min="0.1" max="2.5" step="0.1" value="1.8"><small>Tedarikçi gecikme şiddeti</small></div>
+              <div class="slider"><label for="sigD"><span>Talep sapması σ<sub>D</sub></span> <output id="oSigD" for="sigD">45 birim</output></label><input id="sigD" type="range" min="5" max="80" step="1" value="45"><small>Günlük talep belirsizliği</small></div>
+              <div class="slider"><label for="muL"><span>Ortalama teslimat süresi μ<sub>L</sub></span> <output id="oMuL" for="muL">5 gün</output></label><input id="muL" type="range" min="2" max="10" step="1" value="5"><small>Planlanan tedarik süresi</small></div>
+              <div class="slider"><label for="pct"><span>Sabit tampon oranı</span> <output id="oPct" for="pct">%15</output></label><input id="pct" type="range" min="5" max="30" step="1" value="15"><small>Geleneksel modelin yüzdesi</small></div>
+              <div class="slider"><label for="zsel">Hedef hizmet seviyesi</label>
+                <select id="zsel"><option value="1.282">%90 (Z = 1,282)</option><option value="1.645" selected>%95 (Z = 1,645)</option><option value="2.326">%99 (Z = 2,326)</option></select></div>
+              <div class="slider"><label for="reps"><span>Monte Carlo tekrar sayısı</span> <output id="oReps" for="reps">60</output></label><input id="reps" type="range" min="20" max="300" step="20" value="60"><small>Raporda 60 replikasyon</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canlı formül -->
+      <div class="panel">
+        <div class="panel-head"><div><h3>Emniyet stoğu nasıl hesaplandı?</h3><p class="panel-sub">Seçtiğiniz değerler formüle anlık yerleşir.</p></div></div>
+        <div class="ss-live" id="ssLive" aria-live="polite"></div>
+      </div>
+
+      <!-- KPI -->
+      <div class="sim-kpis" id="simKpis" aria-live="polite"></div>
+
+      <!-- Grafik -->
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>60 günlük depo stok seviyesi</h3><p class="panel-sub">Grafiğin üzerinde gezinerek günlük stok, talep ve sipariş olaylarını görün.</p></div>
+          <div class="legend" aria-label="Grafik göstergesi">
+            <span><i class="sw" style="background:var(--s-ada)"></i>Adaptif MRP</span>
+            <span><i class="sw dash"></i>Geleneksel sabit</span>
+            <span><i class="dot red"></i>Stok tükendi (0)</span>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+          <svg id="simChart" role="img" aria-label="Geleneksel ve adaptif sistemin 60 günlük stok seviyesi çizgi grafiği" viewBox="0 0 900 360"></svg>
+          <div class="tip" id="tip" hidden></div>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+        <div class="chart-toolbar">
+          <div style="display:flex;flex-wrap:wrap;gap:6px 22px">
+            <label class="check"><input type="checkbox" id="chkRop" checked> Yeniden sipariş noktalarını (ROP) göster</label>
+            <label class="check"><input type="checkbox" id="chkSo" checked> Tükenen günleri işaretle</label>
+          </div>
+          <button class="btn ghost" type="button" id="btnTable" aria-expanded="false" style="min-height:40px;padding:8px 14px">Veriyi tablo olarak göster</button>
+        </div>
+        <div class="data-table" id="dataTable" hidden></div>
+      </div>
+
+      <!-- Monte Carlo -->
+      <div class="panel">
+        <div class="panel-head"><div><h3>Tek bir 60 gün şans mı? Monte Carlo ile kontrol</h3><p class="panel-sub" id="mcSub"></p></div></div>
+        <div class="mc-grid">
+          <div class="table-scroll mc-table">
+            <table id="mcTable"></table>
+          </div>
+          <div>
+            <div class="chart-wrap"><svg id="mcStrip" role="img" aria-label="Her replikasyonun toplam maliyeti, iki politika için nokta grafiği" viewBox="0 0 560 200"></svg></div>
+            <p class="mc-cap">Her nokta bir 60 günlük koşunun toplam maliyeti (logaritmik eksen). Siyah çizgi ortalamadır.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="align-items:start">
+        <figure class="fig">
+          <button class="fig-btn" type="button" data-lb data-cap="Sunumdan: Sistem stres testi, teslimat gecikmelerine karşı direnç">
+            <img src="assets/slides/s05.webp" alt="Sunum slaytı: geleneksel sabit sistem ile yapay zekâ MRP'nin teslimat dalgalanmasında güvenlik stoğu ve hizmet seviyesi" loading="lazy" width="1100" height="614">
+          </button>
+          <figcaption>Sunumdan: sabit 235 birim yüksek dalgalanmada %24 stok tükenmesine düşerken, adaptif sistem tamponunu 50 → 400 → 950 birime çıkarıyor.</figcaption>
+        </figure>
+        <div class="card">
+          <h3>Modelin varsayımları</h3>
+          <p>Başlangıç stoku ROP + <i>μ<sub>D</sub></i>. Envanter pozisyonu (eldeki + yoldaki) ROP'a düşünce <i>4 × μ<sub>D</sub></i> = 1.252 birimlik sipariş verilir. Talep karşılanamazsa o gün tükenme sayılır ve <b>50.833 ₺</b> acil sipariş cezası yazılır (raporun 610.000 / 12 gün oranı). Elde kalan her birim günde <b>0,45 ₺</b> taşıma maliyeti getirir.</p>
+          <p style="margin-top:10px">Simülasyonun parasal birimi ₺'dir ve kaynak çalışmadaki Rp değerlerinden bağımsız ölçeklenmiştir. Tohum değeri aynı kaldıkça sonuçlar tekrarlanır.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BULGULAR ================= -->
+<section id="bulgular" aria-labelledby="h-bulgu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Ampirik bulgular</span>
+      <h2 id="h-bulgu">Beş göstergenin beşinde de belirgin iyileşme</h2>
+      <p>Tahmin hatasındaki düşüş, tampon stok tutma zorunluluğunu azaltıyor ve kilitli çalışma sermayesini serbest bırakıyor.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Geleneksel ve yapay zekâ destekli sistem</h3>
+        <span class="legend"><span><i class="dot man"></i>Geleneksel</span><span><i class="dot ada"></i>Yapay zekâ destekli</span></span></div>
+      <div class="kpi-bars" id="kpiBars">
+        <div class="kb"><div class="kb-name">Aylık stok bozulma / israf oranı<small>Aylık, yüzde</small></div>
+          <div class="bar-pair"><div class="bar man" style="width:100%">%18,4</div><div class="bar ada" style="width:22.8%;min-width:60px">%4,2</div></div>
+          <div class="kb-delta">−%77,2<small>israf azalması</small></div></div>
+        <div class="kb"><div class="kb-name">Stok tükenme frekansı<small>Olay / ay</small></div>
+          <div class="bar-pair"><div class="bar man" style="width:100%">14,5 olay</div><div class="bar ada" style="width:19.3%;min-width:78px">2,8 olay</div></div>
+          <div class="kb-delta">−%80,7<small>azalma</small></div></div>
+        <div class="kb"><div class="kb-name">Yıllıklandırılmış stok devir hızı<small>Katsayı</small></div>
+          <div class="bar-pair"><div class="bar man" style="width:46.3%;min-width:70px">12,4x</div><div class="bar ada" style="width:100%">26,8x</div></div>
+          <div class="kb-delta">+%116,1<small>hız artışı</small></div></div>
+        <div class="kb"><div class="kb-name">Talep tahmin hatası (MAPE)<small>Yüzde, düşük olan iyi</small></div>
+          <div class="bar-pair"><div class="bar man" style="width:100%">%28,6</div><div class="bar ada" style="width:22.7%;min-width:60px">%6,5</div></div>
+          <div class="kb-delta">−%77,3<small>hassasiyet kazancı</small></div></div>
+        <div class="kb"><div class="kb-name">Aylık elde tutma ve israf maliyeti<small>ABD doları</small></div>
+          <div class="bar-pair"><div class="bar man" style="width:100%">16.800 $</div><div class="bar ada" style="width:54.2%">9.100 $</div></div>
+          <div class="kb-delta">−%45,8<small>maliyet tasarrufu</small></div></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px;align-items:start">
+      <figure class="fig">
+        <button class="fig-btn" type="button" data-lb data-cap="Sunumdan: Dönüşümün kanıtı, 5 temel performans göstergesi">
+          <img src="assets/slides/s07.webp" alt="Sunum slaytı: beş temel performans göstergesinin geleneksel ve yapay zekâ karşılaştırması" loading="lazy" width="1100" height="614">
+        </button>
+        <figcaption>Sunumdan: 15.000 SKU üzerinde ampirik vaka analizi.</figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="fig-btn" type="button" data-lb data-cap="Tahmin doğruluğu ve stok devir hızı (kavramsal görsel; rakamlar için yukarıdaki rapor tablosuna bakın)">
+          <img src="assets/foto1.webp" alt="Geleneksel tahmin ile yapay zekâ tahmininin karşılaştırıldığı çizgi grafik ve stok devir hızı halkası" loading="lazy" width="1400" height="788">
+        </button>
+        <figcaption>Tahmin doğruluğu ve devir hızı kavramı. Kesin değerler için yukarıdaki rapor tablosu esas alınmalıdır.</figcaption>
+      </figure>
+    </div>
+
+    <div class="sec-head" style="margin-top:64px;margin-bottom:0">
+      <h2 style="font-size:clamp(26px,3.4vw,38px)">Senaryo bazında maliyet ve stok tükenmesi</h2>
+      <p>Auria ve arkadaşlarının simülasyon çalışması, 60 replikasyon. Her kartta çubuklar kendi senaryosunun içinde ölçeklenir. Parasal değerler kaynak çalışmanın para biriminde (Rp).</p>
+    </div>
+    <div class="scen-cards">
+      <article class="sc">
+        <h4><i class="dot" style="background:var(--green)"></i>Düşük değişkenlik (≤ %5)</h4>
+        <div class="bar-pair"><div class="bar man" style="width:100%">Manuel · 38.959</div><div class="bar ada" style="width:18.8%;min-width:118px">Otomatik · 7.317</div></div>
+        <dl><span></span><span class="h">Manuel</span><span class="h">Otomatik</span>
+          <dt>Stok tükenmesi</dt><dd>%0,00</dd><dd>%0,00</dd>
+          <dt>Acil sipariş maliyeti</dt><dd>Rp 0</dd><dd>Rp 0</dd>
+          <dt>Std. sapma</dt><dd>21.509</dd><dd>5.107</dd></dl>
+        <p>Otomatik MRP düşük risk ortamında gereksiz stoğu engeller ve toplam depo maliyetini <b>%81,2</b> düşürür.</p>
+      </article>
+      <article class="sc">
+        <h4><i class="dot man"></i>Orta değişkenlik (%10–20)</h4>
+        <div class="bar-pair"><div class="bar man" style="width:72.9%;min-width:118px">Manuel · 35.061</div><div class="bar ada" style="width:100%">Otomatik · 48.093</div></div>
+        <dl><span></span><span class="h">Manuel</span><span class="h">Otomatik</span>
+          <dt>Stok tükenmesi</dt><dd>%0,00</dd><dd>%0,00</dd>
+          <dt>Acil sipariş maliyeti</dt><dd>Rp 0</dd><dd>Rp 0</dd>
+          <dt>Std. sapma</dt><dd>24.679</dd><dd>36.629</dd></dl>
+        <p>Otomatik sistem tamponu 400 birime çıkarır ve artan riski önceden karşılar. Bu senaryoda ortalama maliyeti manuel politikadan yüksektir; iki politikada da tükenme olmamıştır.</p>
+      </article>
+      <article class="sc">
+        <h4><i class="dot red"></i>Yüksek değişkenlik (&gt; %25)</h4>
+        <div class="bar-pair"><div class="bar man" style="width:100%">Manuel · 636.250</div><div class="bar ada" style="width:19.1%;min-width:118px">Otomatik · 121.481</div></div>
+        <dl><span></span><span class="h">Manuel</span><span class="h">Otomatik</span>
+          <dt>Stok tükenmesi</dt><dd style="color:var(--red)">%20,00</dd><dd style="color:var(--green)">%0,00</dd>
+          <dt>Acil sipariş maliyeti</dt><dd>Rp 610.000</dd><dd>Rp 0</dd>
+          <dt>Std. sapma</dt><dd>1.584.663</dd><dd>81.991</dd></dl>
+        <p>Statik model çöker; otomatik MRP tamponu 950 birime çıkararak acil sipariş cezasını sıfırlar. Toplam maliyet <b>%80,9</b> düşer.</p>
+      </article>
+    </div>
+
+    <div class="callout">
+      <div class="big">p &lt; 0,001</div>
+      <p><b>İki yönlü ANOVA:</b> emniyet stoğu yöntemi ile teslimat süresi değişkenliği arasındaki etkileşim istatistiksel olarak anlamlı. Dalgalanma arttıkça statik politikanın performansı doğrusal değil, katlanarak bozuluyor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SAHADAN ================= -->
+<section id="vaka" class="alt" aria-labelledby="h-vaka">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Çapraz sektörel benchmark</span>
+      <h2 id="h-vaka">Sahada aynı tablo</h2>
+      <p>Perakende, tarım ve esnaf ağlarında dinamik ikmal sistemlerinin ölçülmüş sonuçları.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card case">
+        <span class="tag">Doğu Avrupa · 236 mağazalık zincir</span>
+        <h3>KOLO</h3>
+        <p>LEAFIO AI entegrasyonu sonrasında:</p>
+        <div class="metrics">
+          <div class="pill-stat"><b>−%43</b>fazla stok</div>
+          <div class="pill-stat"><b>−%13</b>kayıp satış</div>
+          <div class="pill-stat"><b>+%17</b>stok devir hızı</div>
+          <div class="pill-stat"><b>+%20</b>aynı mağaza satışı</div>
+        </div>
+      </article>
+      <article class="card case">
+        <span class="tag">Gürcistan · 227 mağaza</span>
+        <h3>Daily Grocery Chain</h3>
+        <p>Otomatik ikmal modülüyle mağaza ikmal siparişleri insansız oluşturuluyor.</p>
+        <div class="metrics"><div class="pill-stat"><b>%99,5</b>siparişler otomatik</div></div>
+      </article>
+      <article class="card case">
+        <span class="tag">Tarım · Layer Hen Farm ERP modeli</span>
+        <h3>Tavukçuluk çiftliği</h3>
+        <p>Yem ve ambalaj depolarında değişken tedarik süreleri otomatik MRP ile yönetilince, yüksek oynaklıkta bile stok tükenme oranı sıfırda kaldı.</p>
+        <div class="metrics"><div class="pill-stat"><b>%0,00</b>stok tükenmesi</div></div>
+      </article>
+      <article class="card case">
+        <span class="tag">Türkiye · NarPOS ve TESK iş birliği</span>
+        <h3>Esnaf için hibrit POS</h3>
+        <p>200.000 yiyecek-içecek işletmesi ve 150.000 bakkal ile restoran için tasarlanan hibrit POS ve yazarkasa mimarisi, 3–6 ay içinde kepenk kapatma oranını (%38) düşürmeyi, esnafın zincirlerle aynı fiyata toptan alım yapabilmesini ve gıda israfını (%17, 1,5 trilyon dolar) azaltmayı hedefliyor.</p>
+      </article>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px;align-items:start">
+      <figure class="fig">
+        <button class="fig-btn" type="button" data-lb data-cap="Sunumdan: Teknolojinin demokratikleşmesi, yerel kahraman NarPOS">
+          <img src="assets/slides/s11.webp" alt="Sunum slaytı: NarPOS hibrit bulut mimarisi, TESK iş birliği ve merkezi veri havuzu" loading="lazy" width="1100" height="614">
+        </button>
+        <figcaption>Sunumdan: NarPOS hibrit bulut ekosistemi.</figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="fig-btn" type="button" data-lb data-cap="Sunumdan: Küresel çözüm ekosistemi">
+          <img src="assets/slides/s09.webp" alt="Sunum slaytı: kurumsal ölçek ve KOBİ çevikliği eksenlerinde küresel çözüm sağlayıcılar" loading="lazy" width="1100" height="614">
+        </button>
+        <figcaption>Sunumdan: çözüm sağlayıcıların ölçek ve odak eksenindeki konumu.</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="font-size:26px;margin:56px 0 18px">Uygulamada karşılaşılan zorluklar</h3>
+    <div class="grid g3">
+      <div class="card challenge"><div class="stat-big" style="color:var(--amber)">%54</div><h3 style="margin:0">Minimum sipariş miktarı</h3><p>KOBİ'lerin bu kadarı tedarikçi MOQ kısıtına takılıyor. Sözleşmeler dijital entegrasyon parametrelerine göre yeniden müzakere edilmeli.</p></div>
+      <div class="card challenge"><div class="stat-big" style="color:var(--amber)">%72</div><h3 style="margin:0">Öngörülemeyen teslimat süresi</h3><p>KOBİ'lerin bu kadarı tedarikçiden kaynaklanan belirsiz teslimat yaşıyor. Tam da <i>σ<sub>L</sub></i>²'nin yakaladığı risk.</p></div>
+      <div class="card challenge"><div class="stat-big" style="color:var(--amber)">1–3 ay</div><h3 style="margin:0">Kalibrasyon ve alışma</h3><p>ERP ana verisinin temizlenmesi, modelin ilk kalibrasyonu ve saha personelinin POS/ERP arayüzlerine eğitimi titizlikle yönetilmeli.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= YOL HARİTASI ================= -->
+<section id="yol" aria-labelledby="h-yol">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Stratejik uygulama yol haritası</span>
+      <h2 id="h-yol">Dört sıralı adımda dönüşüm</h2>
+      <p>Tedarik zinciri yöneticileri ve üst yönetim için önerilen uygulama sırası.</p>
+    </div>
+    <div class="two-col">
+      <ol class="steps">
+        <li><h3>Veri altyapısını hazırla</h3><p>ERP ana verisindeki tedarikçi teslimat süreleri (LT), ürün kategorileri ve birim tanımlarını temizle. Bulut POS REST API akışlarını ERP stok modülüne bağla.</p></li>
+        <li><h3>Dinamik formülü devreye al</h3><p>%15 sabit tamponu bırak; <code>SS = Z × √(μL·σD² + μD²·σL²)</code> formülünü MRP modülünde otomatikleştir.</p></li>
+        <li><h3>Tedarikçi geri bildirim döngüsünü kur</h3><p>Mal kabul verisinden gerçekleşen teslimat süresi ve sapmaları otomatik işle, vendor rating'i güncelle, LT ve σL² değerlerini MRP motoruna anlık aktar.</p></li>
+        <li><h3>Periyodik sayımla doğrula</h3><p>İzleme ve düzeltme modülünü etkin tut. Sistem ile fiziksel stok arasındaki sapmaları denetim izi üzerinden sürekli kontrol et.</p></li>
+      </ol>
+      <div style="display:grid;gap:20px">
+        <figure class="fig">
+          <button class="fig-btn" type="button" data-lb data-cap="Sunumdan: Yapay zekâ entegrasyon yol haritası">
+            <img src="assets/slides/s13.webp" alt="Sunum slaytı: temiz veri, API bağlantısı, pilot yapay zekâ ve tam otonomi basamakları" loading="lazy" width="1100" height="614">
+          </button>
+          <figcaption>Sunumdan: görünürlükten tam otonomiye dört basamak.</figcaption>
+        </figure>
+        <figure class="fig">
+          <button class="fig-btn" type="button" data-lb data-cap="Sunumdan: Sentez, nihai rekabet avantajı">
+            <img src="assets/slides/s14.webp" alt="Sunum slaytı: müşteri sadakati, sermaye verimliliği ve operasyonel esneklik kesişiminde yapay zekâ odaklı envanter" loading="lazy" width="1100" height="614">
+          </button>
+          <figcaption>Sunumdan: müşteri sadakati, sermaye verimliliği ve operasyonel esneklik.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERİ ================= -->
+<section id="galeri" class="alt" aria-labelledby="h-gal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Görseller ve sunum</span>
+      <h2 id="h-gal">Galeri</h2>
+      <p>Proje görselleri, infografik, zihin haritası ve sunumun tüm slaytları. Büyütmek için tıklayın; ok tuşlarıyla gezin.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Galeri sekmeleri">
+      <button type="button" role="tab" id="tab-img" aria-selected="true" aria-controls="pane-img">Görseller</button>
+      <button type="button" role="tab" id="tab-sl" aria-selected="false" aria-controls="pane-sl">Sunum slaytları</button>
+    </div>
+
+    <div id="pane-img" role="tabpanel" aria-labelledby="tab-img">
+      <figure class="fig" style="margin-bottom:24px">
+        <button class="fig-btn" type="button" data-lb data-cap="Geleneksel stok yönetiminin sınırları ve yapay zekâ destekli sistemlerin avantajları (infografik)">
+          <img src="assets/infografik.webp" alt="İnfografik: geleneksel stok yönetiminin sınırları ile yapay zekâ destekli sistemlerin avantajları, performans göstergesi karşılaştırma tablosu" loading="lazy" width="1800" height="1005">
+        </button>
+        <figcaption>İnfografik: geleneksel stok yönetiminin sınırları ve yapay zekâ destekli sistemlerin avantajları.</figcaption>
+      </figure>
+      <div class="map-panel" style="margin-bottom:24px">
+        <button class="fig-btn" type="button" data-lb data-cap="Düşük maliyetli dijital stok ve talep tahmin araçlarının etkileri (zihin haritası)" style="border:0;box-shadow:none;background:#fff">
+          <img src="assets/zihin-haritasi.webp" alt="Zihin haritası: düşük maliyetli dijital stok ve talep tahmin araçlarının ürün israfı, stokta kalmama ve operasyonel iyileşmeler üzerindeki etkileri" loading="lazy" width="2000" height="1294">
+        </button>
+      </div>
+      <div class="gal">
+        <figure class="fig"><button class="fig-btn" type="button" data-lb data-cap="Tahmin doğruluğu ve stok devir hızı (kavramsal görsel)"><img src="assets/foto1.webp" alt="Tahmin doğruluğu ve stok devir hızı görseli" loading="lazy" width="1400" height="788"></button><figcaption>Tahmin doğruluğu ve stok devir hızı</figcaption></figure>
+        <figure class="fig"><button class="fig-btn" type="button" data-lb data-cap="Kurşun süresi dalgalanması: statik ve uyarlanabilir güvenlik stoğu"><img src="assets/foto2.webp" alt="Statik ve uyarlanabilir güvenlik stoğu karşılaştırma görseli" loading="lazy" width="1400" height="933"></button><figcaption>Statik ve uyarlanabilir güvenlik stoğu</figcaption></figure>
+        <figure class="fig"><button class="fig-btn" type="button" data-lb data-cap="Tedarik zincirinde kamçı etkisi"><img src="assets/foto3.webp" alt="Tedarik zincirinde kamçı etkisi görseli" loading="lazy" width="1400" height="933"></button><figcaption>Kamçı etkisi</figcaption></figure>
+        <figure class="fig"><button class="fig-btn" type="button" data-lb data-cap="Akıllı stok yönetimi için stratejik yol haritası"><img src="assets/foto4.webp" alt="Akıllı stok yönetimi stratejik yol haritası görseli" loading="lazy" width="1400" height="788"></button><figcaption>Stratejik yol haritası</figcaption></figure>
+        <figure class="fig"><button class="fig-btn" type="button" data-lb data-cap="POS, API, ERP ve XGBoost talep tahmini veri akışı"><img src="assets/foto5.webp" alt="POS, API, ERP ve XGBoost veri akışı görseli" loading="lazy" width="1400" height="933"></button><figcaption>POS · API · ERP · XGBoost akışı</figcaption></figure>
+      </div>
+    </div>
+
+    <div id="pane-sl" role="tabpanel" aria-labelledby="tab-sl" hidden>
+      <div class="gal" id="slideGrid"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="brand-logo"><img src="assets/logo.png" alt="PRODEP" width="539" height="131"></span>
+        <p>Teslimat süresi değişkenliği ve otomatik emniyet stoğu dinamiklerinin operasyonel performans ve maliyet verimliliğine etkisi: ERP ve POS entegrasyonlu operasyonel analiz.</p>
+      </div>
+      <div>
+        <h4>Bölümler</h4>
+        <ul><li><a href="#sorun">Sorun</a></li><li><a href="#mimari">Mimari</a></li><li><a href="#formul">Formül</a></li><li><a href="#simulasyon">Simülasyon</a></li><li><a href="#bulgular">Bulgular</a></li><li><a href="#yol">Yol haritası</a></li></ul>
+      </div>
+      <div>
+        <h4>Kaynaklar</h4>
+        <ul>
+          <li>Tannous (2026): 15.000 SKU karşılaştırmalı vaka çalışması</li>
+          <li>Auria ve ark. (2025/2026): simülasyon çalışması, İki Yönlü ANOVA</li>
+          <li>IHL Group: küresel envanter bozunumu</li>
+          <li>KOLO / LEAFIO, Daily Grocery Chain, NarPOS ve TESK saha örnekleri</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Görsel büyütme">
+  <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Kapat">✕</button>
+  <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Önceki görsel">‹</button>
+  <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Sonraki görsel">›</button>
+  <img id="lbImg" alt="" src="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
